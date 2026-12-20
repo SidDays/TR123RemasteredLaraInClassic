@@ -1,0 +1,45 @@
+# Build artifacts
+build/
+out/
+dist/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.log
+
+# IDE / Editor
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# Local machine config & paths (never commit personal paths or game assets)
+.env
+.env.local
+.env.local.ps1
+*.local.ini
+local/
+
+# Copyrighted game assets & test dumps
+assets_local/
+game_files/
+*.PHD
+*.phd
+*.TR2
+*.tr2
+*.TRM
+*.trm
+*.PDP
+*.pdp
+*.TEX
+*.tex
+*.DDS
+*.dds
+*.bin
