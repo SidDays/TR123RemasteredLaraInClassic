@@ -26,6 +26,7 @@ New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 Copy-Item $dllPath (Join-Path $stageDir "hid.dll")
 Copy-Item (Join-Path $repoRoot "config\RemasteredLaraInClassic.ini") (Join-Path $stageDir "RemasteredLaraInClassic.ini")
 Copy-Item (Join-Path $repoRoot "README.md") (Join-Path $stageDir "README.md")
+Copy-Item (Join-Path $repoRoot "LICENSE") (Join-Path $stageDir "LICENSE")
 
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Compress-Archive -Path (Join-Path $stageDir "*") -DestinationPath $zipPath -CompressionLevel Optimal

@@ -2,7 +2,7 @@
 
 A runtime mod for **Tomb Raider I–III Remastered** that renders **Remastered HD Lara (`.TRM` outfits & braid)** inside **Classic graphics mode** across **TR1, TR2, and TR3**—unlocking every official outfit and custom `.TRM` outfit mod in Classic mode from both the **Pause Menu** and **Photo Mode**.
 
-> Looking to swap **authentic 1996–1998 Classic low-poly outfits** instead? See the companion standalone mod **ClassicModeOutfits**!
+> Looking to swap **authentic 1996–1998 Classic low-poly outfits** instead? See the companion standalone mod [**ClassicModeOutfits**](https://github.com/SidDays/TR123RemasteredClassicModeOutfits)!
 
 ---
 
