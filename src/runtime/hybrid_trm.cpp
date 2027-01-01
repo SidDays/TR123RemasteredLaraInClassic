@@ -613,13 +613,22 @@ void ApplyHybridPatchesToGameDll(HMODULE gameDll, const char* dllLabel, const Hy
             }
         }
         // Pause Menu Outfit row white text (all 1..41 supported in hybrid_trm)
+        // Steam AOB (6-byte `and [reg], ~0x4000`):       F6 [80..87] 54 08 00 00 01 74 14 81 [20..27] FF BF FF FF
+        // Epic AOB  (7-byte REX.B `and [r8..r15], ~0x4000`): F6 [80..87] 54 08 00 00 01 74 15 41 81 [20..27] FF BF FF FF
         for (std::size_t i = 0; i + 24 <= textSize; ++i) {
             std::uint8_t* p = textStart + i;
-            if (p[0] == 0xF6 && (p[1] >= 0x80 && p[1] <= 0x87) &&
-                p[2] == 0x54 && p[3] == 0x08 && p[4] == 0x00 && p[5] == 0x00 && p[6] == 0x01 &&
-                p[7] == 0x74 && p[8] == 0x14 &&
-                p[9] == 0x81 && p[10] == 0x22 &&
-                p[11] == 0xFF && p[12] == 0xBF && p[13] == 0xFF && p[14] == 0xFF) {
+            if (p[0] != 0xF6 || p[1] < 0x80 || p[1] > 0x87 ||
+                p[2] != 0x54 || p[3] != 0x08 || p[4] != 0x00 || p[5] != 0x00 || p[6] != 0x01 ||
+                p[7] != 0x74) {
+                continue;
+            }
+            const bool isSteamForm =
+                (p[8] == 0x14 && p[9] == 0x81 && (p[10] >= 0x20 && p[10] <= 0x27) &&
+                 p[11] == 0xFF && p[12] == 0xBF && p[13] == 0xFF && p[14] == 0xFF);
+            const bool isEpicForm =
+                (p[8] == 0x15 && p[9] == 0x41 && p[10] == 0x81 && (p[11] >= 0x20 && p[11] <= 0x27) &&
+                 p[12] == 0xFF && p[13] == 0xBF && p[14] == 0xFF && p[15] == 0xFF);
+            if (isSteamForm || isEpicForm) {
                 if (PatchBytes(p + 7, nops2, sizeof(nops2))) {
                     CMO_LOG_INFO("[Hybrid] Un-greyed Pause Menu Outfit row in %s at +0x%llX",
                                  dllLabel,
